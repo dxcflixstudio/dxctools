@@ -136,7 +136,7 @@ $("pBtn").onclick = async () => {
   try{
     await signInWithEmailAndPassword(auth, ADMIN, $("pw").value);
     sessionStorage.setItem("ok","1"); cur = auth.currentUser; $("pw").value = ""; refresh();
-  }catch(e){ toast("Password වැරදියි"); }
+  }catch(e){ toast("අසාර්ථකයි: " + e.code); }
 };
 $("out").onclick = () => { sessionStorage.removeItem("ok"); signOut(auth); };
 
