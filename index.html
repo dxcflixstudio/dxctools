@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DXC Tools</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("th")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+:root{--acc:#39ff14;--bg:#000;--text:#f2f2f2;--card:#0e0e0e;--line:#242424;--muted:#8d8d8d;--accent:var(--acc);--on:#000;color-scheme:dark}
+[data-theme=light]{--bg:#f6f6f4;--text:#0a0a0a;--card:#fff;--line:#dcdcd8;--muted:#5c5c5c;--accent:color-mix(in srgb,var(--acc) 50%,#000);--on:#fff;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
+#bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 14px;display:flex;gap:10px;align-items:center}
+.srch{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:0 14px;height:44px}
+.srch svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;flex:none}
+#q{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;outline:0}
+#th,.av,.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;padding:0;cursor:pointer;object-fit:cover;flex:none}
+.gbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:24px;padding:0 14px;height:40px;font:600 14px system-ui;cursor:pointer;white-space:nowrap}
+.gbtn svg{width:18px;height:18px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
+.brand img{height:34px;border-radius:8px}
+.brand b{font-size:22px;color:var(--accent);letter-spacing:-.4px}
+.brand small{display:block;color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:22px 16px 10px}
+.hs{display:flex;gap:14px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.hs::-webkit-scrollbar,.fz::-webkit-scrollbar{display:none}
+.c{flex:0 0 96px;cursor:pointer;min-width:0}
+.c img{width:100%;aspect-ratio:1;border-radius:22px;object-fit:cover;background:var(--line);display:block}
+.c b{display:-webkit-box;font-size:13px;margin-top:6px;line-height:1.25;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.c small{color:var(--muted);font-size:12px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 14px;padding:0 16px}
+.gr .c{flex:none}
+.fz{display:flex;gap:12px;overflow-x:auto;padding:4px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fc{position:relative;flex:0 0 86%;max-width:420px;height:190px;border-radius:24px;overflow:hidden;scroll-snap-align:center;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.fc .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.fc:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),transparent 70%)}
+.fc .in{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;display:flex;gap:12px;align-items:center;color:#fff}
+.fc .in img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.fc b{font-size:18px}
+.fc small{display:block;color:#cfcfcf}
+.empty{color:var(--muted);text-align:center;padding:40px 16px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;background:none;border:0;color:var(--muted);padding:10px 0 8px;font:600 12px system-ui;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+#nav svg{width:24px;height:24px;fill:currentColor}
+#nav .on{color:var(--accent)}
+.dh{padding:2px 12px}
+.dtop{display:flex;gap:16px;padding:8px 16px 0;align-items:center}
+.dtop img{width:96px;height:96px;border-radius:24px;object-fit:cover;background:var(--line)}
+.dtop h1{margin:0;font-size:24px;line-height:1.2}
+.cat{color:var(--accent);font-weight:600}
+.stats{display:flex;margin:18px 16px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.stats div{flex:1;text-align:center;padding:12px 4px;border-left:1px solid var(--line)}
+.stats div:first-child{border:0}
+.stats b{display:block}
+.stats small{color:var(--muted)}
+.dl{display:block;margin:16px;text-align:center;background:var(--accent);color:var(--on);text-decoration:none;font-weight:700;padding:14px;border-radius:26px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.shots img{height:260px;border-radius:14px;border:1px solid var(--line);flex:none}
+.desc{padding:0 16px;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 16px 0}
+#menu{position:fixed;top:60px;right:14px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:220px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#menu b,#menu small{display:block}
+#menu small{color:var(--muted);margin-bottom:10px;word-break:break-all}
+#menu button,#menu a{display:block;width:100%;text-align:center;margin-top:8px;padding:10px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;text-decoration:none;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+<style id="customCss"></style>
+</head>
+<body>
+<header id="bar">
+  <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Apps සහ Games සොයන්න"></div>
+  <button id="th" aria-label="Theme">◐</button>
+  <div id="auth"></div>
+</header>
+<main id="main"><p class="empty">Loading...</p></main>
+<nav id="nav"></nav>
+<div id="menu" hidden></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs,doc,getDoc,setDoc,updateDoc,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCZVpLlJDP1B-TpE98Lg_MI9XiYO9kTMl8",
+  authDomain: "dxctools-store.firebaseapp.com",
+  projectId: "dxctools-store",
+  storageBucket: "dxctools-store.firebasestorage.app",
+  messagingSenderId: "1028472529317",
+  appId: "1:1028472529317:web:3f317c2203ecc7a81b484c"
+};
+const fb = initializeApp(firebaseConfig), db = getFirestore(fb), auth = getAuth(fb);
+const ADMIN = "dxcflixstudio@gmail.com";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"K" : String(n || 0);
+const G = '<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+const IC = {
+  App: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
+  Game: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6h10a5 5 0 015 5v3a3 3 0 01-5.2 2L14.5 14h-5l-2.3 2A3 3 0 012 14v-3a5 5 0 015-5zM7 9v1.5H5.5V12H7v1.5h1.5V12H10v-1.5H8.5V9zM16 9.8a1 1 0 100 2 1 1 0 000-2zM18.5 11.8a1 1 0 100 2 1 1 0 000-2z"/></svg>'
+};
+let apps = [], T = {}, tab = "App";
+const dls = a => (a.baseDownloads || 0) + (a.downloads || 0);
+
+$("nav").innerHTML = ["App","Game"].map(t => `<button data-t="${t}" class="${t===tab?"on":""}">${IC[t]}<span>${t==="App"?"Apps":"Games"}</span></button>`).join("");
+
+async function loadTheme(){
+  try{
+    const s = await getDoc(doc(db,"settings","theme"));
+    if(!s.exists()) return;
+    T = s.data();
+    if(T.accent) document.documentElement.style.setProperty("--acc", T.accent);
+    if(T.siteName) document.title = T.siteName;
+    $("customCss").textContent = T.customCss || "";
+  }catch(e){ console.error(e); }
+}
+async function loadApps(){
+  try{
+    const snap = await getDocs(collection(db,"apps"));
+    apps = snap.docs.map(d => ({id:d.id, ...d.data()})).filter(a => a.published !== false).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+  }catch(e){ $("main").innerHTML = '<p class="empty">Data load කරන්න බැරි වුණා. Firestore rules පරීක්ෂා කරන්න.</p>'; console.error(e); }
+}
+
+const card = a => `<div class="c" data-id="${esc(a.id)}"><img src="${esc(a.icon)}" alt="" loading="lazy"><b>${esc(a.name)}</b><small>${esc(a.size || a.category || "")}</small></div>`;
+const row = (t, l) => l.length ? `<h2>${esc(t)}</h2><div class="hs">${l.map(card).join("")}</div>` : "";
+const fcard = a => { const s = (a.screenshots || [])[0] || a.icon; return `<div class="fc" data-id="${esc(a.id)}"><img class="bg" src="${esc(s)}" alt=""><div class="in"><img src="${esc(a.icon)}" alt=""><div><b>${esc(a.name)}</b><small>${esc(a.category || "")}</small></div></div></div>`; };
+
+function home(){
+  const L = apps.filter(a => (a.type || "App") === tab), q = $("q").value.trim().toLowerCase();
+  let h = "";
+  if(q){
+    const r = apps.filter(a => (a.name || "").toLowerCase().includes(q) || (a.category || "").toLowerCase().includes(q));
+    h = "<h2>ප්‍රතිඵල</h2>" + (r.length ? `<div class="gr">${r.map(card).join("")}</div>` : '<p class="empty">කිසිවක් හමු වුණේ නැහැ.</p>');
+  }else{
+    h = `<div class="brand">${T.logo ? `<img src="${esc(T.logo)}" alt="">` : ""}<div><b>${esc(T.siteName || "DXC Tools")}</b><small>${esc(T.tagline || "")}</small></div></div>`;
+    const f = L.filter(a => a.featured);
+    if(f.length) h += `<div class="fz">${f.map(fcard).join("")}</div>`;
+    h += row("Top downloads", [...L].sort((a,b) => dls(b)-dls(a)).slice(0,10));
+    h += row("අලුතින්ම", L.slice(0,10));
+    [...new Set(L.map(a => a.category).filter(Boolean))].forEach(c => h += row(c, L.filter(a => a.category === c)));
+    if(!L.length) h += `<p class="empty">තවම ${tab==="Game"?"games":"apps"} නැහැ.</p>`;
+    h += `<footer>${esc(T.footer || "")}</footer>`;
+  }
+  $("main").innerHTML = h;
+}
+
+function detail(id){
+  const a = apps.find(x => x.id === id);
+  if(!a) return home();
+  const sim = apps.filter(x => x.id !== a.id && x.category === a.category).slice(0,10);
+  $("main").innerHTML = `
+    <div class="dh"><button class="back" id="bk" aria-label="Back">←</button></div>
+    <div class="dtop"><img src="${esc(a.icon)}" alt=""><div><h1>${esc(a.name)}</h1><div class="cat">${esc(a.category || "")}</div>${a.developer ? `<small style="color:var(--muted)">${esc(a.developer)}</small>` : ""}</div></div>
+    <div class="stats"><div><b>${fmt(dls(a))}</b><small>Downloads</small></div><div><b>${esc(a.size || "-")}</b><small>Size</small></div><div><b>${a.version ? "v"+esc(a.version) : "-"}</b><small>Version</small></div></div>
+    <a class="dl" id="dl" href="${esc(safeUrl(a.downloadUrl))}" target="_blank" rel="noopener">Download</a>
+    ${(a.screenshots||[]).length ? `<div class="shots">${a.screenshots.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    <h2>මේ ගැන</h2><div class="desc">${esc(a.description)}</div>
+    ${a.whatsNew ? `<h2>What's new</h2><div class="desc">${esc(a.whatsNew)}</div>` : ""}
+    ${(a.updatedAt || a.createdAt) ? `<div class="desc" style="color:var(--muted);margin-top:10px">Updated ${new Date(a.updatedAt || a.createdAt).toLocaleDateString()}</div>` : ""}
+    ${row("සමාන apps", sim)}`;
+  $("bk").onclick = () => history.length > 1 ? history.back() : (history.replaceState(null,"",location.pathname), route());
+  $("dl").onclick = () => { updateDoc(doc(db,"apps",a.id), {downloads: increment(1)}).catch(()=>{}); a.downloads = (a.downloads||0)+1; };
+}
+
+function route(){
+  const m = location.hash.match(/^#a=(.+)$/);
+  m ? detail(decodeURIComponent(m[1])) : home();
+  scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+const clearHash = () => { if(location.hash) history.pushState(null,"",location.pathname); };
+
+$("main").onclick = e => { const c = e.target.closest("[data-id]"); if(c) location.hash = "a=" + encodeURIComponent(c.dataset.id); };
+$("nav").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  tab = b.dataset.t; $("q").value = "";
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x === b));
+  clearHash(); route();
+};
+$("q").oninput = () => { clearHash(); home(); };
+$("th").onclick = () => {
+  const n = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = n;
+  try{ localStorage.setItem("th", n); }catch(e){}
+};
+
+// ---- Google sign in ----
+$("auth").onclick = async e => {
+  if(e.target.closest("#gin")){
+    try{ await signInWithPopup(auth, new GoogleAuthProvider()); }catch(err){ console.error(err); }
+  }else if(e.target.closest(".av")){ $("menu").hidden = !$("menu").hidden; }
+};
+document.addEventListener("click", e => { if(!e.target.closest("#menu,#auth")) $("menu").hidden = true; });
+onAuthStateChanged(auth, u => {
+  if(!u){ $("auth").innerHTML = `<button class="gbtn" id="gin">${G}Sign in</button>`; $("menu").hidden = true; return; }
+  $("auth").innerHTML = `<img class="av" src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`;
+  $("menu").innerHTML = `<b>${esc(u.displayName || "User")}</b><small>${esc(u.email)}</small>${u.email === ADMIN ? '<a href="admin.html">Admin panel</a>' : ""}<button id="so">Sign out</button>`;
+  $("so").onclick = () => { signOut(auth); $("menu").hidden = true; };
+  setDoc(doc(db,"users",u.uid), {name:u.displayName || "", email:u.email, photo:u.photoURL || "", lastLogin:Date.now()}, {merge:true}).catch(()=>{});
+});
+
+(async () => { await Promise.all([loadTheme(), loadApps()]); route(); })();
+</script>
+</body>
+</html>
