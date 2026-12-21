@@ -39,7 +39,7 @@ button.r{background:#ff3b4e;color:#fff}
 <div class="wrap">
 
 <div class="card" id="loginBox" hidden>
-  <h1>Admin login</h1>
+  <h1>Admin login <small style="color:var(--muted);font-size:12px">v3</small></h1>
   <div id="step1">
     <p>පළමු පියවර: admin Google account එකෙන් sign in වෙන්න.</p>
     <div class="row"><button id="gBtn">Google සමඟ sign in</button></div>
@@ -48,6 +48,7 @@ button.r{background:#ff3b4e;color:#fff}
     <p id="s2t">දෙවන පියවර: password එක ඇතුළත් කරන්න.</p>
     <label>Password</label><input id="pw" type="password" autocomplete="current-password">
     <div class="row"><button id="pBtn">Continue</button></div>
+    <p><a href="#" id="swap" style="color:var(--accent)"></a></p>
   </div>
 </div>
 
@@ -117,14 +118,16 @@ $("th").onclick=()=>{const n=document.documentElement.dataset.theme==="light"?"d
 let apps = [], editId = null;
 
 const ADMIN = "dxcflixstudio@gmail.com";
-let cur = null;
+let cur = null, setMode = null;
 function refresh(){
   const ok = cur && sessionStorage.getItem("ok") === "1";
   $("panel").hidden = !ok; $("loginBox").hidden = !!ok;
   $("step1").hidden = !!cur; $("step2").hidden = !cur;
-  const nopw = cur && !cur.providerData.some(p => p.providerId === "password");
-  $("s2t").textContent = nopw ? "පළමු වතාවට: මේ account එකට password එකක් සකසන්න (අකුරු 8+). ඊළඟ වතාවලදී ඒක ඉල්ලනවා." : "දෙවන පියවර: password එක ඇතුළත් කරන්න.";
-  $("pBtn").textContent = nopw ? "Set password" : "Continue";
+  if(!cur) setMode = null;
+  else if(setMode === null) setMode = !cur.providerData.some(p => p.providerId === "password");
+  $("s2t").textContent = setMode ? "පළමු වතාවට: මේ account එකට password එකක් සකසන්න (අකුරු 8+). ඊළඟ වතාවලදී ඒක ඉල්ලනවා." : "දෙවන පියවර: password එක ඇතුළත් කරන්න.";
+  $("pBtn").textContent = setMode ? "Set password" : "Continue";
+  $("swap").textContent = setMode ? "Password දැනටමත් සකසලාද? ඇතුල් වෙන්න" : "පළමු වතාවටද? Password සකසන්න";
   if(ok){ loadApps(); loadTheme(); }
 }
 onAuthStateChanged(auth, u => {
@@ -138,7 +141,7 @@ $("gBtn").onclick = async () => {
 $("pBtn").onclick = async () => {
   try{
     const pw = $("pw").value;
-    if(cur.providerData.some(p => p.providerId === "password")) await signInWithEmailAndPassword(auth, ADMIN, pw);
+    if(!setMode) await signInWithEmailAndPassword(auth, ADMIN, pw);
     else{
       if(pw.length < 8) return toast("Password අකුරු 8ක් වත් ඕනේ");
       await linkWithCredential(cur, EmailAuthProvider.credential(ADMIN, pw));
@@ -146,6 +149,7 @@ $("pBtn").onclick = async () => {
     sessionStorage.setItem("ok","1"); cur = auth.currentUser; $("pw").value = ""; refresh();
   }catch(e){ toast("අසාර්ථකයි: " + e.code); }
 };
+$("swap").onclick = e => { e.preventDefault(); setMode = !setMode; refresh(); };
 $("out").onclick = () => { sessionStorage.removeItem("ok"); signOut(auth); };
 
 document.querySelectorAll(".tabs [data-t]").forEach(b => b.onclick = () => {
